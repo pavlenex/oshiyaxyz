@@ -168,6 +168,39 @@ h1 {
   outline: 3px solid var(--ink);
   outline-offset: 6px;
 }
+#credit {
+  position: absolute;
+  bottom: max(2dvh, env(safe-area-inset-bottom));
+  left: 22.2%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.32em;
+  white-space: nowrap;
+  font-size: clamp(12px, 1.05vw, 16px);
+  font-weight: 600;
+}
+#credit a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  min-height: 40px;
+  font-weight: 900;
+  color: inherit;
+  text-decoration: none;
+}
+#credit svg {
+  width: 0.85em;
+}
+#credit a:hover,
+#credit a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#credit a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
 #problem,
 noscript {
   font-size: max(13px, 1.1em);
@@ -258,7 +291,11 @@ noscript {
 }
 @media (max-aspect-ratio: 11/10) {
   #intro {
-    --unit-menu: min(1.94vw, 1.08dvh);
+    --unit-menu: min(1.94vw, 1.02dvh);
+  }
+  #credit {
+    left: 50%;
+    bottom: max(0.75dvh, env(safe-area-inset-bottom));
   }
   .art {
     inset: 0 0 41%;
@@ -283,7 +320,7 @@ noscript {
   }
   .menu {
     left: 0;
-    top: 75%;
+    top: calc(75% - 10px - env(safe-area-inset-bottom) / 2);
     width: 100%;
   }
   h1 {
@@ -309,6 +346,9 @@ noscript {
   }
 }
 @media (min-aspect-ratio: 11/10) and (max-height: 560px) {
+  .menu {
+    top: calc(50% - 10px - env(safe-area-inset-bottom) / 2);
+  }
   .pitch {
     font-size: max(11px, 1.63em);
     margin-bottom: 1.15em;
@@ -339,6 +379,9 @@ noscript {
   }
 }
 @media (max-aspect-ratio: 11/10) and (max-height: 670px) {
+  .menu {
+    top: calc(75% - 19px - env(safe-area-inset-bottom) / 2);
+  }
   .pitch {
     font-size: 12px;
     margin-bottom: 1em;

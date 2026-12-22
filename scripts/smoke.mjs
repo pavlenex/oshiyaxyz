@@ -97,15 +97,21 @@ try {
       if (['critical', 'serious'].includes(impact)) errors.push(id + ' ' + nodes)
   }
   await audit('Title')
+  const credit = page.locator('#credit a')
+  const profile = 'https://x.com/pavlenex'
+  assert.equal(await credit.getAttribute('href'), profile)
+  assert.equal(await credit.getAttribute('target'), '_blank')
+  assert.equal((await credit.textContent()).trim(), '@pavlenex')
   for (const [width, height] of [
     [320, 568],
     [390, 844],
+    [568, 320],
     [844, 390],
     [768, 1024],
     [1366, 768],
   ]) {
     await page.setViewportSize({ width, height })
-    for (const id of ['play', 'how']) {
+    for (const id of ['play', 'how', 'credit a']) {
       assert.ok(
         await page.locator('#' + id).evaluate((el) => {
           const r = el.getBoundingClientRect()
@@ -120,7 +126,17 @@ try {
         id + ' clipped at ' + width + 'x' + height,
       )
     }
+    const how = await page.locator('#how').boundingBox()
+    const link = await credit.boundingBox()
+    assert.ok(how.y + how.height <= link.y, 'Credit overlaps How to play at ' + width + 'x' + height)
   }
+  // Enter on the credit must follow the link instead of starting the game.
+  // Intercept the new tab locally so CI never needs the external site.
+  await page.context().route(profile, (route) => route.fulfill({ contentType: 'text/html', body: 'Profile' }))
+  const [tab] = await Promise.all([page.context().waitForEvent('page'), credit.press('Enter')])
+  await tab.waitForURL(profile)
+  await tab.close()
+  assert.ok(await page.locator('#intro').isVisible())
   await page.locator('#how').click()
   await page.locator('#guide').waitFor()
   await audit('Guide')
@@ -128,6 +144,7 @@ try {
   await page.setViewportSize({ width: 800, height: 500 })
   await page.locator('#play').click()
   await page.locator('main').waitFor()
+  assert.ok(await credit.isHidden())
   const initialTime = '0:' + levels[0].seconds
   assert.equal(await page.locator('#time').innerText(), initialTime)
   await page.keyboard.down('w')
@@ -143,11 +160,16 @@ try {
     [844, 390],
   ]) {
     await page.setViewportSize({ width, height })
-    const issues = await page.evaluate(() => {
+    const issues = await page.evaluate(async () => {
+      // Bounding boxes include the opening scale. Check the settled controls
+      // after any font or animation changes, including on fast CI runners.
+      const panel = document.querySelector('#overlay section')
+      await document.fonts.ready
+      await Promise.all(panel.getAnimations().map((animation) => animation.finished))
       const bad = []
       for (const el of document.querySelectorAll('.icon, #options-panel button:not([hidden])')) {
         const rect = el.getBoundingClientRect()
-        if (rect.width < 44 || rect.height < 44) bad.push(el.id)
+        if (rect.width < 44 || rect.height < 44) bad.push([el.id, rect.width, rect.height])
       }
       for (const el of document.querySelectorAll('.route, .score small')) {
         if (parseFloat(getComputedStyle(el).fontSize) < 10) bad.push(el.innerText)

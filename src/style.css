@@ -392,7 +392,11 @@ section {
   box-shadow:
     0 8rem 0 #090f1a,
     0 16rem 25rem #0c152572;
-  animation: open 0.24s both;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #overlay section {
+    animation: open 0.24s both;
+  }
 }
 @keyframes open {
   from {

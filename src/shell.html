@@ -29,6 +29,7 @@
       content="Oshiya, a train pusher in white gloves, squeezes a commuter onto a packed train at Shibuya."
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@pavlenex" />
     <meta name="twitter:title" content="Oshiya" />
     <meta
       name="twitter:description"
@@ -57,7 +58,7 @@
     <!--css-->
   </head>
   <body>
-    <header id="intro">
+    <div id="intro">
       <div class="art">
         <img
           src="./shibuya.webp"
@@ -77,7 +78,7 @@
         </svg>
       </div>
       <div class="splash"></div>
-      <div class="menu">
+      <header class="menu">
         <h1 aria-label="Oshiya">
           <span class="word"><i aria-hidden="true"></i>OSHIYA<b lang="ja" aria-hidden="true">押</b></span>
         </h1>
@@ -96,7 +97,19 @@
         </div>
         <div id="problem" role="alert" hidden></div>
         <noscript>Enable JavaScript in a WebGL 2 browser to play Oshiya.</noscript>
-      </div>
+      </header>
+      <footer id="credit">
+        Made by
+        <a
+          href="https://x.com/pavlenex"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="@pavlenex on X (opens in a new tab)"
+          >@pavlenex<svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </a>
+      </footer>
       <dialog id="guide" aria-labelledby="guide-title">
         <form method="dialog">
           <div class="tag">Oshiya &nbsp; / &nbsp; 押し屋</div>
@@ -119,7 +132,7 @@
           <button id="got-it">Got it</button>
         </form>
       </dialog>
-    </header>
+    </div>
     <canvas
       id="game"
       tabindex="-1"

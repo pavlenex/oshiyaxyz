@@ -305,7 +305,7 @@ window.addEventListener('keydown', (e) => {
       !e.repeat &&
       !$('guide').open &&
       (e.code === 'Enter' || e.code === 'Space') &&
-      document.activeElement?.tagName !== 'BUTTON'
+      !document.activeElement?.matches('button, a[href]')
     ) {
       e.preventDefault()
       $('play').click()
