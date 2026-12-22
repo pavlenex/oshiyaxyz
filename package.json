@@ -1,0 +1,29 @@
+{
+  "name": "oshiyaxyz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Oshiya, a 3D train pusher game for oshiya.xyz",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node scripts/smoke.mjs",
+    "verify": "npm test && npm run build && npm run test:browser && npm run test:controls",
+    "test:controls": "node scripts/controls.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource/anton": "5.3.1",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "esbuild": "0.25.12",
+    "playwright-core": "1.66.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

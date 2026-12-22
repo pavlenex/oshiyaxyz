@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oshiya.xyz/sitemap.xml

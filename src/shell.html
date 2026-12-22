@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!--csp-->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Oshiya | Free 3D Train Pusher Game</title>
+    <meta
+      name="description"
+      content="Play Oshiya, a free 3D browser game. Shove wobbly commuters onto a packed Tokyo train, clear door jams and beat the clock across five rush-hour stops."
+    />
+    <link rel="canonical" href="https://oshiya.xyz/" />
+    <meta name="theme-color" content="#ffcf32" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <meta property="og:site_name" content="Oshiya" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://oshiya.xyz/" />
+    <meta property="og:title" content="Oshiya" />
+    <meta
+      property="og:description"
+      content="Five stops. A packed Tokyo train. Can you squeeze everyone in and lock the doors before it leaves? Play free in your browser."
+    />
+    <meta property="og:image" content="https://oshiya.xyz/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Oshiya, a train pusher in white gloves, squeezes a commuter onto a packed train at Shibuya."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Oshiya" />
+    <meta
+      name="twitter:description"
+      content="Get the last commuters aboard and lock the doors in this free 3D train pusher game."
+    />
+    <meta name="twitter:image" content="https://oshiya.xyz/share.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Oshiya",
+        "alternateName": "押し屋",
+        "url": "https://oshiya.xyz/",
+        "image": "https://oshiya.xyz/share.jpg",
+        "description": "Play a Tokyo train pusher in a free third-person physics game. Pack the car, clear jams and close the doors across five timed stops.",
+        "applicationCategory": "GameApplication",
+        "gamePlatform": "Web browser",
+        "operatingSystem": "Any platform with a WebGL 2 browser",
+        "playMode": "https://schema.org/SinglePlayer",
+        "genre": ["Arcade", "Physics"],
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <!--css-->
+  </head>
+  <body>
+    <header id="intro">
+      <div class="art">
+        <img
+          src="./shibuya.webp"
+          fetchpriority="high"
+          width="1680"
+          height="1520"
+          alt="A uniformed train pusher and flailing passengers at the open doors of a packed Shibuya train."
+        />
+        <svg class="impact" viewBox="0 0 100 100" aria-hidden="true">
+          <path
+            fill="#ffcf32"
+            stroke="#121c30"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+            d="M24 67 5 18 22 11 35 62zM43 58 46 3 64 6 54 59zM64 65 82 24 96 36 72 71z"
+          />
+        </svg>
+      </div>
+      <div class="splash"></div>
+      <div class="menu">
+        <h1 aria-label="Oshiya">
+          <span class="word"><i aria-hidden="true"></i>OSHIYA<b lang="ja" aria-hidden="true">押</b></span>
+        </h1>
+        <p class="pitch">
+          You’re a Tokyo train pusher with seconds to squeeze everyone aboard and lock the doors.
+        </p>
+        <div class="choices">
+          <button id="play" type="button" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 26">
+              <path d="M3 3Q3 0 6 2L22 11Q25 13 22 15L6 24Q3 26 3 23Z" fill="currentColor" /></svg
+            ><span>Play now</span>
+          </button>
+          <button id="how" type="button" aria-haspopup="dialog" disabled>
+            <span aria-hidden="true">?</span>How to play
+          </button>
+        </div>
+        <div id="problem" role="alert" hidden></div>
+        <noscript>Enable JavaScript in a WebGL 2 browser to play Oshiya.</noscript>
+      </div>
+      <dialog id="guide" aria-labelledby="guide-title">
+        <form method="dialog">
+          <div class="tag">Oshiya &nbsp; / &nbsp; 押し屋</div>
+          <h2 id="guide-title">How to play</h2>
+          <p>Get everyone aboard and lock the doors before time runs out.</p>
+          <ol>
+            <li>
+              <strong>Move</strong> with WASD, arrow keys or the stick. Hold Shift or push the stick to the
+              edge to sprint.
+            </li>
+            <li>
+              <strong>Shove</strong> with Space or tap Shove. To throw, hold E or Grab, aim toward the doors,
+              then press Shove. Dodge runners and shove phone chasers too!
+            </li>
+            <li>
+              <strong>Close the doors</strong> from the yellow brackets. Hold F or the door button. If they
+              jam, tap Space or Shove, then finish the hold.
+            </li>
+          </ol>
+          <button id="got-it">Got it</button>
+        </form>
+      </dialog>
+    </header>
+    <canvas
+      id="game"
+      tabindex="-1"
+      aria-label="Oshiya. Get everyone aboard, then hold F at the doorway to close the doors before departure."
+    ></canvas>
+    <main hidden>
+      <div class="brand" aria-label="Oshiya">
+        <div class="title"><i></i><strong>OSHIYA</strong><span lang="ja">押</span></div>
+        <div class="route"><b id="level">LEVEL 01</b><span id="station">Shibuya</span></div>
+      </div>
+      <div class="scoreboard">
+        <div class="score" id="clock">
+          <svg viewBox="0 0 32 32">
+            <g fill="none" stroke="currentColor" stroke-width="3.3">
+              <circle cx="16" cy="18.2" r="11.6" />
+              <path d="M11 2h10M16 3v3M24 9l3-3M16 10v8l4 2" />
+            </g>
+          </svg>
+          <div><small>TIME LEFT</small><span id="time">0:22</span></div>
+        </div>
+        <div class="score" id="progress">
+          <svg viewBox="0 0 36 32">
+            <g fill="currentColor">
+              <circle cx="13" cy="9" r="6.6" />
+              <path
+                d="M1 27c0-7 5-10 12-10s12 3 12 10v2H1zM21 5a5.8 5.8 0 1 1 0 9 10 10 0 0 0 0-9M23 17c7-1 12 3 12 9v1h-7q0-6-5-10"
+              />
+            </g>
+          </svg>
+          <div><small>ABOARD</small><span id="count">0</span><em>/</em><span id="total">5</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <button id="sound" class="icon" aria-label="Mute sound" title="Toggle sound (M)">
+          <svg viewBox="0 0 32 32">
+            <path fill="currentColor" d="M3 11h6L17 4v24l-8-7H3z" />
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3">
+              <path class="loud" d="M21 11q5 5 0 10m4-15q9 10 0 20" />
+              <path class="quiet" d="m22 13 7 7m-7 0 7-7" />
+            </g>
+          </svg>
+        </button>
+        <button id="pause" class="icon" aria-label="Pause game" title="Pause (Esc)">
+          <svg viewBox="0 0 32 32" fill="currentColor">
+            <rect x="7" y="5" width="7" height="22" rx="1.5" />
+            <rect x="18" y="5" width="7" height="22" rx="1.5" />
+          </svg>
+        </button>
+      </div>
+      <div id="effects"></div>
+      <div id="message" role="status"></div>
+      <button id="seal" hidden aria-live="polite">
+        <svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true">
+          <path d="M3 1v30M37 1v30M8 9l7 7-7 7M32 9l-7 7 7 7M20 1v30" />
+        </svg>
+        <span id="instruction"></span>
+        <i aria-hidden="true"></i>
+      </button>
+      <div class="help">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
+        <span><kbd class="wide" id="key-push">SPACE</kbd> Shove</span>
+        <span><kbd id="key-grab">E</kbd> Grab</span>
+        <span><kbd class="wide" id="key-run">SHIFT</kbd> Sprint</span>
+        <span><kbd id="key-close">F</kbd> Hold to close</span>
+      </div>
+      <div class="touch">
+        <div id="stick" role="group" aria-label="Move"><div></div></div>
+        <button id="grab">GRAB</button>
+        <button id="push">SHOVE</button>
+      </div>
+      <div id="overlay" hidden>
+        <section role="dialog" aria-modal="true" aria-labelledby="heading">
+          <div class="tag" id="tag"></div>
+          <h2 id="heading"></h2>
+          <p id="result"></p>
+          <p id="tip"></p>
+          <button id="primary"></button>
+          <div id="options-panel" hidden>
+            <button id="pause-audio" type="button">Sound</button>
+            <button id="motion" type="button">Motion</button>
+            <button id="restart">Restart stop</button>
+            <button id="first">New shift</button>
+          </div>
+          <button id="home">Main Menu</button>
+        </section>
+      </div>
+    </main>
+    <dialog id="graphics" aria-labelledby="interruption">
+      <strong id="interruption">Graphics interrupted</strong>
+      <p>The clock is stopped. Wait for graphics to return or reload to retry this stop.</p>
+      <button id="reload" type="button">Reload</button>
+    </dialog>
+    <!--js-->
+  </body>
+</html>
